@@ -3,7 +3,7 @@ import { getClient, imgUrl, isConfigured, fetchProducts } from './data.js';
 import { compressImage, base64ToBlob } from './images.js';
 import { $, $$, el, money, toast } from './ui.js';
 
-const DEMO = !isConfigured && new URLSearchParams(location.search).has('demo');
+const DEMO = !isConfigured && (new URLSearchParams(location.search).has('demo') || location.hash === '#demo');
 const IDLE_LIMIT_MS = 30 * 60 * 1000; // auto sign-out after 30 minutes of inactivity
 
 // ═════════════════════ data layer ═════════════════════

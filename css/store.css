@@ -192,7 +192,7 @@ body { padding-bottom: calc(var(--bottom-h) + var(--safe-b)); }
   .gallery-wrap { padding: 40px 28px 56px; }
   .gallery-head { justify-content: center; flex-direction: column; align-items: center; text-align: center; }
   .section-title { font-size: 40px; }
-  .desk-tabs { display: flex; justify-content: center; gap: 0; margin: 6px auto 18px; border: var(--line); width: max-content; }
+  .desk-tabs { display: none; justify-content: center; gap: 0; margin: 6px auto 18px; border: var(--line); width: max-content; }
   .desk-tabs button { min-width: 120px; padding: 12px 18px; border: 0; background: var(--c-surface); font: 600 16px/1 var(--f-sc); letter-spacing: .14em; text-transform: lowercase; color: var(--c-muted); }
   .desk-tabs button + button { border-left: var(--line-soft); }
   .desk-tabs button[aria-selected="true"] { background: var(--c-primary); color: var(--c-bg); }

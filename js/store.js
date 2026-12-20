@@ -3,6 +3,10 @@ import { fetchProducts, imgUrl, isConfigured } from './data.js';
 import { Cart } from './cart.js';
 import { $, $$, el, icon, money, discount, waLink, toast } from './ui.js';
 
+// History can be unavailable inside sandboxed previews — never let it break the page.
+function safeReplace(st, _t, url) { try { history.replaceState(st, '', url); } catch { /* ignore */ } }
+function safePush(st) { try { history.pushState(st, ''); } catch { /* ignore */ } }
+
 // ───────────────────────── state ─────────────────────────
 const params = new URLSearchParams(location.search);
 const state = {
@@ -54,7 +58,7 @@ function setSection(id) {
   state.sizes.clear();
   const url = new URL(location.href);
   if (id === 'all') url.searchParams.delete('c'); else url.searchParams.set('c', id);
-  history.replaceState(history.state, '', url);
+  safeReplace(history.state, '', url);
   markSection();
   render();
   scrollToGallery();
@@ -217,7 +221,7 @@ function showSheet(sheet, push = true) {
   sheet.scrollTop = 0;
   $('[data-scrim]').hidden = false;
   document.body.style.overflow = 'hidden';
-  if (push) history.pushState({ sheet: true }, '');
+  if (push) safePush({ sheet: true }, '');
   requestAnimationFrame(() => $('[data-close]', sheet)?.focus({ preventScroll: true }));
 }
 function hideSheet(sheet = openSheet, viaHistory = true) {
@@ -228,7 +232,7 @@ function hideSheet(sheet = openSheet, viaHistory = true) {
   document.body.style.overflow = '';
   if (sheet.matches('[data-product-sheet]')) {
     const url = new URL(location.href);
-    if (url.searchParams.has('p')) { url.searchParams.delete('p'); history.replaceState(history.state, '', url); }
+    if (url.searchParams.has('p')) { url.searchParams.delete('p'); safeReplace(history.state, '', url); }
   }
   lastFocus?.focus?.({ preventScroll: true });
   if (viaHistory && history.state?.sheet) history.back();
@@ -296,7 +300,7 @@ function openProduct(p, { needSize = false, push = true } = {}) {
   const url = new URL(location.href);
   url.searchParams.set('p', p.id);
   showSheet(sheet, push);
-  history.replaceState(history.state, '', url);
+  safeReplace(history.state, '', url);
 }
 
 $('[data-p-add]').addEventListener('click', () => {
