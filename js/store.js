@@ -22,6 +22,44 @@ const state = {
 };
 const KIDS = new Set(['girls', 'boys', 'kids']);
 
+// ───────────────────────── shop address & contact ─────────────────────────
+function renderShopInfo() {
+  const shop = CONFIG.shop || {};
+  const lines = (shop.addressLines || []).filter(Boolean);
+  const mapUrl = shop.mapsUrl || (lines.length ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONFIG.brandName} ${lines.join(', ')}`)}` : '');
+  const tel = shop.phoneTel ? `tel:${shop.phoneTel.replace(/[^\d+]/g, '')}` : '';
+
+  // desktop strip
+  const strip = $('[data-info-strip]');
+  $('[data-strip-address]').textContent = lines.length ? `Visit us in ${shop.city || lines[lines.length - 1]}` : '';
+  $('[data-strip-hours]').textContent = shop.hours || '';
+  const sp = $('[data-strip-phone]');
+  sp.textContent = shop.phoneDisplay ? `Call / WhatsApp ${shop.phoneDisplay}` : '';
+  if (tel) sp.href = tel;
+  [$('[data-strip-address]'), $('[data-strip-hours]'), sp].forEach((n) => { n.hidden = !n.textContent; });
+  strip.hidden = !(lines.length || shop.hours || shop.phoneDisplay);
+
+  // visit section
+  $('[data-visit]').hidden = !lines.length;
+  $('[data-visit-address]').replaceChildren(...lines.flatMap((l, i) => (i ? [el('br'), l] : [l])));
+  $('[data-visit-hours]').textContent = shop.hours || '';
+  $('[data-visit-map]').href = mapUrl;
+  const call = $('[data-visit-call]');
+  call.hidden = !tel;
+  if (tel) { call.href = tel; call.textContent = 'Call us'; call.title = shop.phoneDisplay || ''; }
+
+  // footer + cart
+  const fa = $('[data-footer-address]');
+  fa.replaceChildren(...[
+    lines.length ? el('a', { href: mapUrl, target: '_blank', rel: 'noopener' }, lines.join(', ')) : null,
+    lines.length && shop.phoneDisplay ? el('br') : null,
+    shop.phoneDisplay ? el('a', { href: tel }, shop.phoneDisplay) : null,
+  ].filter(Boolean));
+  const pick = $('[data-cart-pickup]');
+  pick.hidden = !lines.length;
+  pick.textContent = lines.length ? `Prefer to see it in person? Visit us at ${lines.join(', ')}.` : '';
+}
+
 // ───────────────────────── sections / nav ─────────────────────────
 const NAV_ICONS = {
   all:    '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
@@ -426,6 +464,7 @@ $('[data-cart-clear]').addEventListener('click', () => {
 // ───────────────────────── boot (runs last) ─────────────────────────
 document.querySelectorAll('[data-year]').forEach((n) => { n.textContent = new Date().getFullYear(); });
 document.querySelectorAll('[data-tagline]').forEach((n) => { n.textContent = CONFIG.tagline; });
+renderShopInfo();
 document.querySelectorAll('[data-wa-link]').forEach((a) => { a.href = waLink(`${CONFIG.whatsappGreeting}I'd like to know more about your collection.`); });
 
 renderSections();

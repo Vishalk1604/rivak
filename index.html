@@ -20,6 +20,13 @@
 <body>
   <a class="skip" href="#gallery">Skip to gallery</a>
 
+  <!-- ═════════ Desktop info strip ═════════ -->
+  <div class="info-strip" data-info-strip hidden>
+    <span data-strip-address></span>
+    <span data-strip-hours></span>
+    <a data-strip-phone></a>
+  </div>
+
   <!-- ═════════ Top bar ═════════ -->
   <header class="topbar">
     <div class="topbar-inner">
@@ -84,10 +91,31 @@
     <p class="demo-note" data-demo-note hidden>Showing sample pieces. Connect Supabase in <code>js/config.js</code> to show your own.</p>
   </main>
 
+  <!-- ═════════ Visit the shop ═════════ -->
+  <section class="visit" data-visit aria-labelledby="visit-title" hidden>
+    <div class="visit-card">
+      <div class="visit-map" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="48" stroke-dasharray="2 4"/><path d="M60 30c-12 0-21 9-21 20 0 16 21 38 21 38s21-22 21-38c0-11-9-20-21-20z"/><circle cx="60" cy="50" r="7"/></g></svg>
+      </div>
+      <div class="visit-body">
+        <p class="eyebrow">Come &amp; see the collection</p>
+        <h2 id="visit-title" class="visit-title">Visit the shop</h2>
+        <address class="visit-address" data-visit-address></address>
+        <p class="visit-hours" data-visit-hours></p>
+        <div class="visit-actions">
+          <a class="btn btn-solid" data-visit-map target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-line" data-visit-call>Call</a>
+          <a class="btn btn-line" data-wa-link href="#" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="site-footer">
     <div class="flourish" aria-hidden="true"></div>
     <img class="footer-logo" src="assets/logo-light.webp" alt="Rivak Enterprises" width="173" height="72" loading="lazy">
     <p>Women &amp; kids clothing &middot; Orders &amp; enquiries on WhatsApp</p>
+    <address class="footer-address" data-footer-address></address>
     <p class="fine">&copy; <span data-year></span> Rivak. Your cart is saved only on this device.</p>
   </footer>
 
@@ -185,6 +213,7 @@
     <div class="cart-foot" data-cart-foot>
       <div class="cart-total"><span>Total</span><strong data-cart-total></strong></div>
       <a class="btn btn-wa btn-block" data-cart-wa target="_blank" rel="noopener">Send order on WhatsApp</a>
+      <p class="fine cart-pickup" data-cart-pickup hidden></p>
       <button class="link-btn" type="button" data-cart-clear>Empty cart</button>
     </div>
   </section>

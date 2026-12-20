@@ -16,8 +16,20 @@ export const CONFIG = {
   bucket: 'products',
 
   // WhatsApp number with country code, digits only (no +, no spaces)
-  whatsappNumber: '919999999999',
+  whatsappNumber: '918286955631',
   whatsappGreeting: 'Hello Rivak! ',
+
+  // Shop address & contact — shown in the desktop top strip, the
+  // "Visit the shop" section, the cart and the footer.
+  // Leave addressLines empty ([]) to hide the address everywhere.
+  shop: {
+    addressLines: ['Shop No. 12, Fashion Street', 'Sample Nagar, Mumbai', 'Maharashtra 400001'],
+    city: 'Mumbai',                       // short form for the top strip
+    hours: 'Mon – Sat · 10:30 AM – 8:30 PM',
+    mapsUrl: '',                          // optional: paste your Google Maps share link; otherwise built from the address
+    phoneDisplay: '+91 82869 55631',
+    phoneTel: '+918286955631',
+  },
 
   currency: '₹',
   locale: 'en-IN',

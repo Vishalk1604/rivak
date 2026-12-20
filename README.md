@@ -78,7 +78,7 @@ domain later.
 |---|---|
 | Colours | `css/theme.css` → `:root` |
 | Logo | `assets/logo-dark.webp` (on light backgrounds), `assets/logo-light.webp` (on plum), `assets/icon-*.png` |
-| WhatsApp number, shop name, currency | `js/config.js` |
+| WhatsApp number, shop address & hours, phone, shop name, currency | `js/config.js` (`shop` block) |
 | Sections in the bottom nav / size presets | `js/config.js` (`SECTIONS`, `SIZE_PRESETS`) |
 | Hero text | `index.html` (hero section) |
 
