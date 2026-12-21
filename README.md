@@ -22,7 +22,12 @@ No build step: plain HTML, CSS and JavaScript. Any static host works.
 
 ## 1. Preview it right now
 
-Without any setup the site runs in **demo mode** with sample pieces.
+Without any setup the site runs in **demo mode** with 33 sample pieces.
+Edit `js/showcase.js` to change display order, names, example INR prices and sizes.
+Each piece uses a matching pair of WebP files in `assets/collection/` and
+`assets/collection/thumbs/`. The mannequin images are AI recreations.
+Confirm details and stock before taking orders. Configuring Supabase switches
+the shop to the database catalogue and leaves these examples out.
 
 ```bash
 npx http-server -p 8080      # or: python -m http.server 8080
@@ -182,7 +187,8 @@ js/store.js           gallery, search, filters, product view, cart drawer
 js/cart.js            on-device cart (localStorage)
 js/admin.js           admin logic
 js/images.js          in-browser photo compression
-js/data.js            Supabase client + demo data
+js/data.js            Supabase client + catalogue loader
+js/showcase.js        Local preview collection
 supabase/schema.sql   database, security rules, photo bucket
 supabase/functions/mannequin/   optional AI worker
 _headers              security headers for Cloudflare Pages / Netlify

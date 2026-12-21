@@ -210,9 +210,13 @@ function renderHero() {
   if (!box) return;
   const picks = [...state.products].filter((p) => p.in_stock && p.images?.length)
     .sort((a, b) => b.featured - a.featured).slice(0, 3);
-  box.replaceChildren(...picks.map((p) => el('figure', {},
-    el('img', { src: imgUrl(p.images[0].thumb || p.images[0].full), alt: '', loading: 'lazy' }),
-    el('figcaption', {}, p.name))));
+  box.replaceChildren(...picks.map((p) => {
+    const button = el('button', { type: 'button', 'aria-label': `View ${p.name}` },
+      el('img', { src: imgUrl(p.images[0].thumb || p.images[0].full), alt: '', loading: 'lazy' }),
+      el('span', {}, p.name));
+    button.addEventListener('click', () => openProduct(p));
+    return button;
+  }));
 }
 
 // ───────────────────────── search ─────────────────────────
@@ -306,6 +310,7 @@ function openProduct(p, { needSize = false, push = true } = {}) {
   const off = discount(p.price, p.mrp);
   $('[data-p-price]', sheet).replaceChildren(...[
     el('span', {}, money(p.price)),
+    !isConfigured ? el('span', { class: 'stock' }, 'Preview price') : null,
     off ? el('s', {}, money(p.mrp)) : null,
     off ? el('span', { class: 'off' }, `${off}% off`) : null,
     !p.in_stock ? el('span', { class: 'stock' }, '· Sold out') : null,
